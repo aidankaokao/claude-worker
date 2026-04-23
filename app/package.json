@@ -1,0 +1,42 @@
+{
+  "name": "claude-worker-app",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Local-first data analysis agent desktop app",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "build:electron": "node scripts/build-electron.mjs",
+    "dev:vite": "vite",
+    "dev:electron": "wait-on tcp:9173 && cross-env NODE_ENV=development electron .",
+    "dev": "npm run build:electron && concurrently -k -r -n vite,electron -c blue,green \"npm run dev:vite\" \"npm run dev:electron\"",
+    "build": "npm run build:electron && vite build",
+    "type-check": "tsc --build",
+    "dist": "npm run build && electron-builder"
+  },
+  "dependencies": {
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.468.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-markdown": "^9.0.1",
+    "remark-gfm": "^4.0.0",
+    "tailwind-merge": "^2.5.5"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.0",
+    "cross-env": "^7.0.3",
+    "electron": "^33.2.0",
+    "esbuild": "^0.24.0",
+    "tailwindcss": "^4.0.0",
+    "tw-animate-css": "^1.2.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.0",
+    "wait-on": "^8.0.1"
+  }
+}
